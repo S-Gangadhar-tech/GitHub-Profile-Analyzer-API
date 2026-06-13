@@ -160,3 +160,23 @@ Retrieves the complete, detailed database record of a previously analyzed GitHub
 * **Node.js** & **Express**
 * **MySQL** (using `mysql2`)
 * **Axios** (for GitHub API communication)
+
+---
+
+## ☁️ Deployment (Vercel)
+
+This project is fully configured to be deployed on [Vercel](https://vercel.com/) out of the box using Vercel Serverless Functions.
+
+1. **Install Vercel CLI (optional):**
+   ```bash
+   npm i -g vercel
+   ```
+2. **Deploy:**
+   Run the following command in the root of your project:
+   ```bash
+   vercel
+   ```
+3. **Configure Environment Variables:**
+   Go to your project's settings dashboard on Vercel and securely add your `.env` variables (Database Host, Database Password, etc.).
+
+*(Note: Because Vercel serverless functions are stateless, ensure your database is hosted externally on a cloud provider like PlanetScale, AWS RDS, or Aiven, and that your `DB_HOST` in Vercel points to your remote database.)*

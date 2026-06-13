@@ -1,6 +1,6 @@
 require('dotenv').config();
 const app = require('./app');
-const pool = require('./config/db');
+const pool = require('./config/databaseConfig');
 
 const PORT = process.env.PORT || 5000;
 
@@ -12,21 +12,21 @@ pool.getConnection()
     // Automatically create the table if it doesn't exist
     try {
       await connection.query(`
-        CREATE TABLE IF NOT EXISTS analyzed_profiles (
+        CREATE TABLE IF NOT EXISTS analyzedProfiles (
             id INT AUTO_INCREMENT PRIMARY KEY,
             username VARCHAR(255) UNIQUE NOT NULL,
             name VARCHAR(255),
             bio TEXT,
-            public_repos INT DEFAULT 0,
+            publicRepos INT DEFAULT 0,
             followers INT DEFAULT 0,
             following INT DEFAULT 0,
-            avatar_url VARCHAR(255),
-            total_stars INT DEFAULT 0,
-            total_forks INT DEFAULT 0,
-            account_age_years DECIMAL(5, 2) DEFAULT 0.00,
-            top_languages JSON,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            avatarUrl VARCHAR(255),
+            totalStars INT DEFAULT 0,
+            totalForks INT DEFAULT 0,
+            accountAgeYears DECIMAL(5, 2) DEFAULT 0.00,
+            topLanguages JSON,
+            createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
         );
       `);
       console.log('Database tables verified/created successfully');

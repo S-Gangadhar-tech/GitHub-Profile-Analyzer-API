@@ -1,10 +1,10 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-const { errorHandler } = require('./middlewares/errorMiddleware');
+const { errorHandler } = require('./middlewares/errorHandlerMiddleware');
 
 // Routes
-const profileRoutes = require('./routes/githubRoutes');
+const profileRoutes = require('./routes/githubProfileRoutes');
 
 const app = express();
 
@@ -14,7 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
-app.use('/api/profiles', profileRoutes);
+app.use('/api/githubProfiles', profileRoutes);
 
 // Global Error Handler
 app.use(errorHandler);
